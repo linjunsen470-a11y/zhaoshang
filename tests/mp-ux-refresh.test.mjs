@@ -77,7 +77,8 @@ test('visual refresh supports discovery, favorites, history and consultation man
     const project = projects.find(item => item.priceAmount) || projects[0];
     const detail = await open('/pages/detail/detail?id=' + project.id);
     assert.equal(await detail.data('loadError'), false);
-    assert.ok((await detail.data('anchors')).length);
+    assert.equal(await detail.$('.detail-anchors'), null);
+    assert.equal(await detail.$('.gallery-share'), null);
     await waitForData(detail, 'similarLoading', value => value === false);
     assert.ok((await detail.data('similarProjects')).every(item => item.id !== project.id && item.businessScene === project.businessScene));
     await capture('detail');

@@ -16,29 +16,6 @@
   position: relative;
 }
 
-.gallery-share {
-  position: absolute;
-  top: 24rpx;
-  right: 24rpx;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 88rpx;
-  height: 88rpx;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  background: transparent;
-  border: 0;
-}
-
-.share-icon {
-  display: block;
-  width: 48rpx;
-  height: 48rpx;
-}
-
 .image-fallback {
   display: flex;
   flex-direction: column;
@@ -221,12 +198,6 @@
   overflow-wrap: anywhere;
 }
 
-.copy-hint {
-  font-size: 24rpx;
-  color: var(--pine);
-  flex-shrink: 0;
-}
-
 .prose-block + .prose-block {
   margin-top: 24rpx;
 }
@@ -366,8 +337,6 @@
   width: 48%;
 }
 
-.detail-anchors { position: sticky; top: 0; z-index: 90; display: flex; padding: 8rpx 16rpx; background: #fff; border-bottom: 1rpx solid var(--line); }
-.detail-anchors button { flex: 1; min-height: 44px; display: flex; justify-content: center; align-items: center; background: transparent; color: var(--muted); font-size: 25rpx; padding: 8rpx; }
 .fee-grid { display: flex; flex-wrap: wrap; gap: 16rpx; margin-top: 16rpx; }
 .fee-cell { flex: 1; min-width: 160rpx; display: flex; flex-direction: column; gap: 8rpx; padding: 20rpx; border: 1rpx solid var(--line); border-radius: 12rpx; font-size: 26rpx; }
 .advisor-card { display: flex; align-items: center; gap: 20rpx; padding: 24rpx; margin-top: 40rpx; background: var(--pine-soft); border-radius: 16rpx; }

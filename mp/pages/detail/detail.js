@@ -8,7 +8,7 @@ const { encodeRouteValue, safeIdentifier } = require('../../utils/navigation.js'
 
 Page({
   data: {
-    similarProjects: [], similarLoading: false, similarError: false, anchors: [],
+    similarProjects: [], similarLoading: false, similarError: false,
     units: [], unitPage: 0, unitsLoading: false, unitsError: false, unitsHasNext: false,
     projectId: '',
     project: null,
@@ -78,11 +78,6 @@ Page({
         }, () => this.prepareShareCover());
         wx.setNavigationBarTitle({ title: project.locationLabel || project.title || '房源详情' });
         rememberProject(id);
-        this.setData({ anchors: [
-          ...(project.priceText ? [{ id: 'fees', label: '费用' }] : []), { id: 'space', label: '空间' },
-          ...(project.operatingRequirements || (project.suitableBusiness || []).length || (project.unsuitableBusiness || []).length || project.premisesConditions ? [{ id: 'conditions', label: '条件' }] : []),
-          ...(project.introduction || (project.highlights || []).length || project.customerInfo ? [{ id: 'intro', label: '介绍' }] : [])
-        ] });
         if (project.listingKind === 'project') this.loadUnits(false);
         this.loadSimilar();
       })
@@ -94,10 +89,6 @@ Page({
       });
   },
 
-  onAnchorTap(e) {
-    const id = e.currentTarget.dataset.id;
-    if (this.data.anchors.some(anchor => anchor.id === id)) wx.pageScrollTo({ selector: '#section-' + id, offsetTop: -64, duration: 200 });
-  },
   loadSimilar() {
     this.setData({ similarLoading: true, similarError: false });
     api.getProjectPage({ public: true, available: 'true', businessScene: this.data.project.businessScene, page: 1, limit: 5 }).then(result => {
@@ -166,18 +157,6 @@ Page({
     }
   },
 
-  onCopyAddress() {
-    const p = this.data.project;
-    const text = p.addressText || p.locationLabel || `${p.city || ''}${p.district || ''}`;
-    if (!text) {
-      wx.showToast({ title: '暂无地址', icon: 'none' });
-      return;
-    }
-    wx.setClipboardData({
-      data: text,
-      success: () => wx.showToast({ title: '地址已复制', icon: 'success' })
-    });
-  },
 
   async prepareShareCover() {
     const project = this.data.project;
