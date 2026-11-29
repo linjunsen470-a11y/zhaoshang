@@ -183,7 +183,7 @@ Page({
     return {
       title: this.data.project ? `${config.APP_NAME}：${this.data.project.title}` : `${config.APP_NAME} · 商铺招租`,
       path: `/pages/detail/detail?id=${encodeRouteValue(this.data.projectId)}`,
-      ...(this.data.project && this.data.project.coverImage ? { imageUrl: this.data.project.coverImage } : {})
+      imageUrl: (this.data.project && this.data.project.coverImage) || config.SHARE_COVER
     };
   }
 });
