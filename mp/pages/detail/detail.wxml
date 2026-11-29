@@ -37,7 +37,7 @@
         <image class="line-icon" src="/images/icons/shops.png" />
         <text>暂无图片</text>
       </view>
-      <button class="gallery-share" open-type="share" aria-label="分享房源" hover-class="tap-active">
+      <button class="gallery-share" open-type="{{shareCover ? 'share' : ''}}" bindtap="onShareCoverTap" aria-label="分享房源" hover-class="tap-active">
         <image class="share-icon" src="/images/icons/share.png" aria-hidden="true" />
       </button>
     </view>
@@ -221,7 +221,7 @@
         <image class="action-glyph" src="/images/icons/phone.png" />
         <text>电话</text>
       </button>
-      <button class="icon-action" open-type="share" aria-label="分享房源给合伙人">
+      <button class="icon-action" open-type="{{shareCover ? 'share' : ''}}" bindtap="onShareCoverTap" aria-label="分享房源给合伙人">
         <image class="action-glyph" src="/images/icons/share.png" />
         <text>分享</text>
       </button>
@@ -230,3 +230,4 @@
     </view>
   </block>
 </view>
+<canvas type="2d" id="listing-share-canvas" class="listing-share-canvas" aria-hidden="true" />

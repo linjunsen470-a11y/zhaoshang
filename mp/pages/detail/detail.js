@@ -1,6 +1,7 @@
 const { canSyncInBackground, toggleFavorite, isFavorite, snapshot, subscribeFavorites, syncFavorites } = require('../../utils/favorites.js');
 const api = require('../../services/api.js');
 const config = require('../../config.js');
+const { generateCover } = require('../../utils/listingShareCover.js');
 const { rememberProject } = require('../../utils/recent.js');
 const { isPublicProject } = require('../../utils/project.js');
 const { encodeRouteValue, safeIdentifier } = require('../../utils/navigation.js');
@@ -11,6 +12,8 @@ Page({
     units: [], unitPage: 0, unitsLoading: false, unitsError: false, unitsHasNext: false,
     projectId: '',
     project: null,
+    shareCover: '',
+    preparingCover: false,
     isFavorited: false,
     loading: true,
     loadError: false,
@@ -21,7 +24,7 @@ Page({
   },
 
   onLoad(options) {
-    if (typeof wx.showShareMenu === 'function') wx.showShareMenu({ menus: ['shareAppMessage', 'shareTimeline'] });
+    if (typeof wx.hideShareMenu === 'function') wx.hideShareMenu();
     let sceneId = '';
     try {
       sceneId = options.scene ? decodeURIComponent(options.scene) : '';
@@ -72,7 +75,7 @@ Page({
           imageErrors: [],
           loading: false,
           loadError: false
-        });
+        }, () => this.prepareShareCover());
         wx.setNavigationBarTitle({ title: project.locationLabel || project.title || '房源详情' });
         rememberProject(id);
         this.setData({ anchors: [
@@ -176,14 +179,36 @@ Page({
     });
   },
 
+  async prepareShareCover() {
+    const project = this.data.project;
+    if (!project || this.data.preparingCover || this.data.shareCover) return;
+    this.setData({ preparingCover: true });
+    try {
+      const shareCover = await generateCover(this, project);
+      if (this._unloaded) return;
+      this.setData({ shareCover, preparingCover: false }, () => {
+        if (typeof wx.showShareMenu === 'function') wx.showShareMenu({ menus: ['shareAppMessage', 'shareTimeline'] });
+      });
+    } catch (error) {
+      if (this._unloaded) return;
+      console.warn('房源分享封面生成失败', error);
+      this.setData({ preparingCover: false });
+    }
+  },
+  onShareCoverTap() {
+    if (this.data.shareCover) return;
+    wx.showToast({ title: '正在准备分享封面', icon: 'none' });
+    this.prepareShareCover();
+  },
+  onUnload() { this._unloaded = true; },
   onShareTimeline() {
-    return { title: this.data.project ? this.data.project.title : config.APP_NAME, query: 'id=' + encodeRouteValue(this.data.projectId), ...(this.data.project && this.data.project.coverImage ? { imageUrl: this.data.project.coverImage } : {}) };
+    return { title: this.data.project ? this.data.project.title : config.APP_NAME, query: 'id=' + encodeRouteValue(this.data.projectId), imageUrl: this.data.shareCover };
   },
   onShareAppMessage() {
     return {
       title: this.data.project ? `${config.APP_NAME}：${this.data.project.title}` : `${config.APP_NAME} · 商铺招租`,
       path: `/pages/detail/detail?id=${encodeRouteValue(this.data.projectId)}`,
-      imageUrl: (this.data.project && this.data.project.coverImage) || config.SHARE_COVER
+      imageUrl: this.data.shareCover
     };
   }
 });
