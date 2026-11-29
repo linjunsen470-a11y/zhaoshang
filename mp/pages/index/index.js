@@ -172,7 +172,9 @@ Page({
     this.setData({ [`${listName}[${index}].coverImageError`]: true });
   },
 
-  onShareAppMessage() { return { title: `${config.APP_NAME} · 校园、园区与写字楼商铺`, path: '/pages/index/index' }; },
+  onShareAppMessage() {
+    return { title: '找商铺，看看校园、园区和写字楼', path: '/pages/index/index', imageUrl: config.SHARE_COVER };
+  },
   onShareTimeline() { return { title: `${config.APP_NAME} · 校园、园区与写字楼商铺` }; },
   onToggleFav(e) {
     const id = e.currentTarget.dataset.id;

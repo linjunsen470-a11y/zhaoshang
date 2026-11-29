@@ -37,6 +37,7 @@
       { "type": "file", "value": "project.private.config.json" }
     ],
     "include": [
+      { "type": "file", "value": "images/listing-placeholder.jpg" },
       { "type": "file", "value": "images/icons/share.LICENSE.txt" }
     ]
   },

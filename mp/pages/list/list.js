@@ -218,7 +218,7 @@ Page({
   },
   onProjectDetail(e) { wx.navigateTo({ url: '/pages/detail/detail?id=' + encodeURIComponent(e.currentTarget.dataset.id) }); },
   onShareAppMessage() {
-    return { title: `${config.APP_NAME} · 发现适合你的商铺`, path: '/pages/list/list' + this.shareQuery() };
+    return { title: '看看这些在租商铺', path: '/pages/list/list' + this.shareQuery(), imageUrl: config.SHARE_COVER };
   },
   onShareTimeline() { return { title: `${config.APP_NAME} · 商铺招租`, query: this.shareQuery().slice(1) }; },
   shareQuery() {
