@@ -69,7 +69,7 @@ module.exports = (scope = 'all') => ({
     if (this.data.isRecommendedOnly) selectedChips.push({ key: 'recommended', label: '重点推荐' });
     this.setData({
       filterTabs,
-      primaryTabs: ['district', 'rent', 'area'].map(key => filterTabs.find(f => f.key === key)).concat({ key: 'more', label: moreCount ? '更多 · ' + moreCount : '更多', active: moreCount > 0 }),
+      primaryTabs: ['city', 'rent', 'area'].map(key => filterTabs.find(f => f.key === key)).concat({ key: 'more', label: moreCount ? '更多 · ' + moreCount : '更多', active: moreCount > 0 }),
       selectedChips,
       hasFilters: filterTabs.some(f => f.active) || this.data.isRecommendedOnly || Boolean(this.data.keyword)
     });
@@ -144,7 +144,7 @@ module.exports = (scope = 'all') => ({
     if (filter) this.setData({ activeTab: key, activeOptions: filter.options, activeValue: this.data.filters[key] });
   },
   onSelectOption(e) {
-    if (!['district', 'rent', 'area'].includes(this.data.activeTab)) return;
+    if (!['city', 'rent', 'area'].includes(this.data.activeTab)) return;
     this.setData({ filters: normalize({ ...this.data.filters, [this.data.activeTab]: e.currentTarget.dataset.val }), activeTab: '' });
     this.refreshTabs();
     this.loadProjects();

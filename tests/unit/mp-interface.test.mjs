@@ -312,14 +312,14 @@ test('more filters are staged, cancellation discards changes and confirmation re
 
 test('scene changes clear campus-only filters while preserving other filters and favorites scope', () => {
   const { page, requests } = listPage({ favorite_sync_state: { activeOwner: '', sequence: 0, accounts: [{ owner: '', ids: ['42'], pending: [], status: 'idle', error: '' }] } }, 'favorites');
-  page.setFilters({ projectType: '食堂档口', district: '天河' });
+  page.setFilters({ projectType: '食堂档口', city: '广州' });
   assert.equal(page.data.filters.businessScene, 'campus');
   page.onQuickFilter(event({ key: 'businessScene', value: 'office' }));
   assert.equal(page.data.filters.projectType, '全部');
-  assert.equal(page.data.filters.district, '天河');
+  assert.equal(page.data.filters.city, '广州');
   assert.equal(page.data.filterTabs.some(tab => tab.key === 'projectType'), false);
-  page.onRemoveFilter(event({ key: 'district' }));
-  assert.equal(requests.at(-1).district, '全部');
+  page.onRemoveFilter(event({ key: 'city' }));
+  assert.equal(requests.at(-1).city, '全部');
   assert.equal(requests.at(-1).businessScene, 'office');
   page.onResetFilters();
   assert.equal(page.data.isFavoritesOnly, true);
@@ -341,13 +341,13 @@ test('resetting draft filters preserves primary filters and does not fetch until
 
 test('precise scene filters select their containing group; group changes preserve primary filters and clear subtypes', () => {
   const { page } = listPage();
-  page.setFilters({ businessScene: 'office', district: '天河', rent: 'under5000', q: '咖啡' });
+  page.setFilters({ businessScene: 'office', city: '广州', rent: 'under5000', q: '咖啡' });
   assert.equal(page.data.scopeNotice, false);
   assert.equal(page.data.filters.sceneGroup, 'workplace');
   assert.equal(page.data.filters.businessScene, 'office');
   page.onQuickFilter(event({ key: 'sceneGroup', value: 'campus' }));
   assert.equal(page.data.filters.businessScene, 'campus');
-  assert.equal(page.data.filters.district, '天河');
+  assert.equal(page.data.filters.city, '广州');
   assert.equal(page.data.filters.rent, 'under5000');
   assert.equal(page.data.keyword, '咖啡');
   page.onQuickFilter(event({ key: 'sceneGroup', value: 'workplace' }));

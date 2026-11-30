@@ -17,6 +17,13 @@ test('public copy names only the city and district school', () => {
   assert.equal(poster.area, '广州白云某学校 20㎡')
   assert.equal(poster.fee, '广州白云某学校标准 3000元/月')
 })
+test('city filters match stored cities including the outside-Guangdong group', () => {
+  for (const city of ['广州', '佛山', '其他']) {
+    assert.deepEqual(commercialFilters(new URLSearchParams({ city })), [{ city: { equals: city } }])
+  }
+  assert.throws(() => commercialFilters(new URLSearchParams({ city: '天河' })), /city 筛选无效/)
+})
+
 test('scene classification requires an explicit scene', () => {
   assert.equal(commercialScene({ projectType: '校园商业街' }), '')
   assert.equal(commercialScene({ projectType: '店铺转让' }), '')
