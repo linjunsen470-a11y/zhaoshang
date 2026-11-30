@@ -14,6 +14,10 @@
         <text class="property-tag ellipsis" wx:for="{{item.suitableBusiness}}" wx:for-item="biz" wx:key="*this" wx:if="{{index < 2}}">{{biz}}</text>
       </view>
     </view>
-    <view wx:if="{{item.priceText}}" class="property-price {{item.priceText === '面议' ? 'quiet' : ''}}"><text class="property-price-label">{{item.priceLabel}}</text><block wx:if="{{item.priceAmount}}"><text class="price-number">{{item.priceAmount}}</text><text class="price-unit">{{item.priceUnit}}</text></block><text wx:else>{{item.priceSummary}}</text></view>
+    <view wx:if="{{item.priceText}}" class="property-price">
+      <text class="property-price-label">{{item.priceLabel}}</text>
+      <block wx:if="{{item.priceAmount}}"><text class="price-number">{{item.priceAmount}}</text><text class="price-unit">{{item.priceUnit}}</text></block>
+      <text wx:else class="{{item.priceSummary === '面议' ? 'price-negotiable' : ''}}">{{item.priceSummary}}</text>
+    </view>
   </view>
 </template>

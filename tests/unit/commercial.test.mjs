@@ -10,6 +10,18 @@ test('client options are identical to backend commercial options', () => {
   assert.deepEqual(plain(commercial.options.scenes.map(scene => scene.value)), ['campus', 'industrial_park', 'office']);
 });
 
+test('outside Guangdong listings show their public location and match the city filter', () => {
+  const records = [
+    { id: 'outside', city: '其他', district: '其他', outsideRegion: '福建泉州', businessScene: 'campus', status: 'online' },
+    { id: 'local', city: '广州', district: '天河', businessScene: 'campus', status: 'online' },
+  ];
+  records.push({ ...records[1], id: 'local2', district: '白云' }, { ...records[1], id: 'otherCity', city: '佛山', district: '其他' });
+  assert.deepEqual(plain(commercial.queryLocal(records, { city: '广州' }).docs.map(p => p.id)).sort(), ['local', 'local2']);
+  const result = commercial.queryLocal(records, { city: '其他' });
+  assert.deepEqual(plain(result.docs.map(p => p.id)), ['outside']);
+  assert.equal(result.docs[0].city, '福建泉州');
+});
+
 test('retired scenes and their children are hidden, and available listings exclude full units', () => {
   const records = ['campus', 'industrial_park', 'office', 'community', 'tourism', 'mall'].map(businessScene => ({ id: businessScene, businessScene, status: 'online', listingKind: 'project' }));
   records.push({ id: 'child', businessScene: 'office', status: 'online', parentProject: 'mall' }, { id: 'full', businessScene: 'office', status: 'full' }, { id: 'outside', businessScene: 'campus', projectType: '校外临校铺位', status: 'online' });
@@ -106,11 +118,12 @@ test('cards omit a city or district already present in the title', () => {
   assert.equal(community.placeDetail, '广州 · 天河 · 社区');
 });
 
-test('missing area and price stay empty while explicitly supplied values are preserved', () => {
+test('missing prices display as negotiable while missing area and rent data stay empty', () => {
   const empty = commercial.decorate({ businessScene: 'office' });
   assert.equal(empty.areaRangeText, '');
-  assert.equal(empty.priceText, '');
-  assert.equal(empty.priceSummary, '');
+  assert.equal(empty.priceText, '面议');
+  assert.equal(empty.priceSummary, '面议');
+  assert.equal(empty.feeText, '');
   assert.equal(empty.monthlyRentText, '');
   const explicit = commercial.decorate({ businessScene: 'office', areaText: '20㎡', feeText: '面议' });
   assert.equal(explicit.areaRangeText, '20㎡');

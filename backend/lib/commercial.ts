@@ -68,12 +68,12 @@ export function commercialFilters(params: URLSearchParams): Where[] {
     conditions.push({ businessScene: { in: group.scenes } })
   }
   if (params.get('available') === 'true') conditions.push({ status: { in: ['online', 'coming'] } })
-  for (const [key, values] of Object.entries({ listingKind: options.kinds.map(v => v.value), businessScene: options.scenes.map(v => v.value), district: options.districts, status: ['draft', 'online', 'coming', 'full', 'offline'], opportunityType: ['leasing', 'transfer'], projectType: [...options.campusTypes, '其他', '店铺转让'] })) {
+  for (const [key, values] of Object.entries({ listingKind: options.kinds.map(v => v.value), businessScene: options.scenes.map(v => v.value), city: options.cities, district: options.districts, status: ['draft', 'online', 'coming', 'full', 'offline'], opportunityType: ['leasing', 'transfer'], projectType: [...options.campusTypes, '其他', '店铺转让'] })) {
     const value = params.get(key)
     if (value && value !== '全部' && !values.includes(value)) throw new Error(`${key} 筛选无效`)
   }
   if (params.get('parentProject') && !/^[1-9]\d*$/.test(params.get('parentProject')!)) throw new Error('所属项目无效')
-  for (const key of ['district', 'projectType', 'status', 'opportunityType', 'listingKind', 'parentProject']) {
+  for (const key of ['city', 'district', 'projectType', 'status', 'opportunityType', 'listingKind', 'parentProject']) {
     const value = params.get(key)
     if (value && value !== '全部') conditions.push({ [key]: { equals: value } })
   }

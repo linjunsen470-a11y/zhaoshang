@@ -185,7 +185,7 @@ function filterProjects(projects, query) {
   let result = projects.filter(p => isPublic(p, projects)).map(p => publicProject(p, projects));
   if (group) result = result.filter(p => group.scenes.includes(p.businessScene));
   if (query.available === 'true') result = result.filter(project => project.status !== 'full');
-  for (const key of ['district', 'projectType', 'status', 'opportunityType', 'businessScene', 'listingKind']) {
+  for (const key of ['city', 'district', 'projectType', 'status', 'opportunityType', 'businessScene', 'listingKind']) {
     if (query[key] && query[key] !== ALL) result = result.filter(p => p[key] === query[key]);
   }
   if (query.parentProject) result = result.filter(p => String(parentId(p)) === query.parentProject);

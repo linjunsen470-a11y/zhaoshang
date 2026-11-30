@@ -59,6 +59,7 @@ function detailPlace(scene, label, city, district) {
   return parts.join(' · ');
 }
 function decorate(p) {
+  if (p.city === '其他') p = { ...p, city: p.outsideRegion || '省外', district: '', regionGroup: '其他' };
   const businessScene = sceneOf(p);
   const campusName = campusLabel(p);
   const names = schoolNames(p);
@@ -67,6 +68,7 @@ function decorate(p) {
   const title = rewrite(p.title);
   const feeText = rewrite(p.feeText);
   const rentText = rangeText(p.monthlyRentMin, p.monthlyRentMax, '元/月');
+  const priceText = rentText || feeText || '面议';
   const priceAmount = rentText ? (p.monthlyRentMin === p.monthlyRentMax ? formatAmount(p.monthlyRentMin) : `${formatAmount(p.monthlyRentMin)}—${formatAmount(p.monthlyRentMax)}`) : '';
   const fees = feeBreakdown(feeText, Boolean(rentText));
   const highlights = Array.isArray(p.highlights) ? p.highlights.map(rewrite) : p.highlights;
@@ -99,8 +101,8 @@ function decorate(p) {
     feeRemainder: fees.remainder,
     priceAmount,
     priceUnit: priceAmount ? '元/月' : '',
-    priceSummary: /面议/.test(feeText) && !rentText ? '面议' : (rentText || feeText),
-    priceText: rentText || feeText,
+    priceSummary: /面议/.test(feeText) && !rentText ? '面议' : priceText,
+    priceText,
     priceLabel: rentText ? '基础月租' : '费用',
     areaText: rewrite(p.areaText),
     highlights,
@@ -133,14 +135,14 @@ function queryLocal(all, params) {
   });
   if (params.available === true || params.available === 'true') docs = docs.filter(p => p.status !== 'full');
   if (group) docs = docs.filter(p => group.scenes.includes(p.businessScene));
-  ['district', 'projectType', 'status', 'opportunityType', 'businessScene', 'listingKind'].forEach(key => {
-    if (params[key] && params[key] !== '全部') docs = docs.filter(p => p[key] === params[key]);
+  ['city', 'projectType', 'status', 'opportunityType', 'businessScene', 'listingKind'].forEach(key => {
+    if (params[key] && params[key] !== '全部') docs = docs.filter(p => (key === 'city' ? p.regionGroup || p.city : p[key]) === params[key]);
   });
   if (params.parentProject) docs = docs.filter(p => String(parentId(p)) === String(params.parentProject));
   if (params.recommended === true || params.recommended === 'true') docs = docs.filter(p => p.isRecommended);
   if (params.ids !== undefined) { const ids = String(params.ids).split(','); docs = docs.filter(p => ids.includes(String(p.id))); }
   if (params.business && params.business !== '全部') docs = docs.filter(p => (p.suitableBusiness || []).includes(params.business));
-  if (params.q) { const q = params.q.toLowerCase().trim(); docs = docs.filter(p => [p.title, p.venueName, p.locationLabel, p.district, p.addressText, ...(p.suitableBusiness || [])].some(v => String(v || '').toLowerCase().includes(q))); }
+  if (params.q) { const q = params.q.toLowerCase().trim(); docs = docs.filter(p => [p.title, p.venueName, p.locationLabel, p.city, p.district, p.addressText, ...(p.suitableBusiness || [])].some(v => String(v || '').toLowerCase().includes(q))); }
   [['area', options.areas, 'areaMin', 'areaMax'], ['rent', options.rents, 'monthlyRentMin', 'monthlyRentMax']].forEach(([key, ranges, min, max]) => {
     if (!params[key] || params[key] === '全部') return;
     const range = ranges.find(r => r.value === params[key]);

@@ -6,7 +6,7 @@ const FILTERS = [
   { key: 'sceneGroup', label: '场所', options: [...all, ...options.browseGroups] },
   { key: 'businessScene', label: '物业类型', options: [...all, ...options.scenes] },
   { key: 'listingKind', label: '内容', options: [...all, ...options.kinds] },
-  { key: 'district', label: '区域', options: strings(options.districts) },
+  { key: 'city', label: '城市', options: strings(options.cities) },
   { key: 'opportunityType', label: '业务', options: [...all, { label: '招商', value: 'leasing' }, { label: '转让', value: 'transfer' }] },
   { key: 'projectType', label: '校园细类', options: strings(options.campusTypes) },
   { key: 'area', label: '面积', options: [...all, ...options.areas] },
