@@ -24,6 +24,6 @@ test('advisor contact uses the configured phone without assuming it is a WeChat 
     globals: { App: definition => { app = definition; }, wx: { showActionSheet: value => { sheet = value; } } }
   });
   app.callAdvisor();
-  assert.equal(sheet.itemList[0], `呼叫顾问：${app.globalData.advisorPhone}`);
+  assert.equal(sheet.itemList[0], `呼叫顾问：${app.globalData.advisorPhone} 邱先生`);
   assert.equal(sheet.itemList[1], '复制电话');
 });

@@ -4,7 +4,8 @@ Page({
   data: {
     updatedAt: '2026-11-12',
     companyName: config.COMPANY_NAME,
-    contactPhone: config.ADVISOR_PHONE
+    contactPhone: config.ADVISOR_PHONE,
+    contactName: config.ADVISOR_NAME
   },
 
   onGoBack() {

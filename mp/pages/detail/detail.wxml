@@ -66,7 +66,7 @@
       <view class="fee-note" wx:if="{{project.feeRemainder && project.feeRemainder !== project.priceText}}">{{project.feeRemainder}}</view>
       <view class="update-lbl">更新于 {{formattedUpdateTime}}</view>
       <view class="detail-section" id="section-space">
-        <view class="section-label">空间信息</view>
+        <view class="section-label">铺面信息</view>
         <view class="spec-grid">
           <view class="spec-cell" wx:if="{{project.placeDetail}}">
             <text class="param-label">位置</text>
@@ -167,7 +167,7 @@
         <button class="text-link" wx:elif="{{unitsError || unitsHasNext}}" bindtap="onMoreUnits">{{unitsError ? '加载失败，点击重试' : '查看更多铺位'}}</button>
       </view>
       <view class="detail-section" wx:if="{{project.cooperationMode || project.viewingTimeText}}">
-        <view class="section-label">合作与看铺</view>
+        <view class="section-label">商务条件</view>
         <view class="prose-block" wx:if="{{project.cooperationMode}}">
           <view class="minor-label">合作方式</view>
           <view class="desc-text">{{project.cooperationMode}}</view>
