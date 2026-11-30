@@ -39,3 +39,5 @@
   margin-top: 40rpx;
   width: 100%;
 }
+
+.privacy-contact { white-space: nowrap; display: inline-block; }

@@ -59,6 +59,7 @@ module.exports = {
   SHARE_COVER: '/images/share-cover.jpg',
   COMPANY_NAME: '广州锦奕咨询服务有限公司',
   ADVISOR_PHONE: '17322251752',
+  ADVISOR_NAME: '邱先生',
   // Fill with the actual mini-program ICP number after approval (for example, 粤ICP备…号-1X).
   MINIPROGRAM_ICP_NUMBER: '',
   MAX_NAME_LENGTH: 20,

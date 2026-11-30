@@ -37,8 +37,9 @@ App({
 
   callAdvisor(phoneNumber) {
     const phone = phoneNumber || this.globalData.advisorPhone || config.ADVISOR_PHONE;
+    const contact = phone === config.ADVISOR_PHONE ? `${phone} ${config.ADVISOR_NAME}` : phone;
     wx.showActionSheet({
-      itemList: [`呼叫顾问：${phone}`, '复制电话'],
+      itemList: [`呼叫顾问：${contact}`, '复制电话'],
       success: (res) => {
         if (res.tapIndex === 0) {
           wx.makePhoneCall({

@@ -30,7 +30,7 @@
     </view>
     <view class="privacy-section">
       <view class="section-title">7. 联系我们</view>
-      <view class="section-text">如需查询、更正、删除、撤回公开内容或对本政策有疑问，请联系{{companyName}}：{{contactPhone}}。</view>
+      <view class="section-text">如需查询、更正、删除、撤回公开内容或对本政策有疑问，请联系{{companyName}}：<text class="privacy-contact">{{contactPhone}} {{contactName}}</text>。</view>
     </view>
   </view>
   <button class="btn btn-primary privacy-back" bindtap="onGoBack">返回</button>

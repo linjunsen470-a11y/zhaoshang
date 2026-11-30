@@ -173,7 +173,7 @@ Page({
   },
 
   onShareAppMessage() {
-    return { title: '找商铺，看看校园、园区和写字楼', path: '/pages/index/index', imageUrl: config.SHARE_COVER };
+    return { title: '学校及园区独家铺位资源', path: '/pages/index/index', imageUrl: config.SHARE_COVER };
   },
   onShareTimeline() { return { title: `${config.APP_NAME} · 校园、园区与写字楼商铺` }; },
   onToggleFav(e) {
