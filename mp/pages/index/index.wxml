@@ -89,6 +89,7 @@
             <image src="{{item.isFav ? '/images/icons/star-fill.png' : '/images/icons/star.png'}}" />
           </button>
         </view>
+        <button class="latest-view-all" bindtap="onServiceTap" data-action="list" hover-class="action-pressed">查看全部铺面 <text class="ui-chevron" aria-hidden="true"></text></button>
       </view>
       <view class="state-box" wx:else>
         <text class="state-title">房源正在整理中</text>
