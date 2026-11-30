@@ -246,6 +246,26 @@
   margin-top: 0;
 }
 
+.latest-view-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 24rpx;
+  padding: 12rpx 24rpx;
+  box-sizing: border-box;
+  border-radius: 16rpx;
+  background: #d9e5d8;
+  color: var(--pine);
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.latest-view-all.action-pressed { background: #cbdccb; }
+
 .skeleton-title {
   width: 200rpx;
   height: 36rpx;
