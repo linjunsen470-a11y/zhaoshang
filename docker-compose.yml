@@ -40,7 +40,9 @@ services:
 
   payload:
     image: ${APP_IMAGE:?required}
-    environment: *app-environment
+    environment:
+      <<: *app-environment
+      NEON_ANALYTICS_DATABASE_URL: ${NEON_ANALYTICS_DATABASE_URL:-}
     ports:
       - '127.0.0.1:3300:3000'
     volumes:

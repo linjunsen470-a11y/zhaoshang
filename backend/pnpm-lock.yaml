@@ -27,9 +27,12 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.1
         version: 1.32.1(zod@4.6.7)
+      '@neondatabase/serverless':
+        specifier: ^1.2.2
+        version: 1.2.2
       '@payloadcms/db-postgres':
         specifier: ^3.90.2
-        version: 3.90.2(payload@3.90.2(patch_hash=baf451e836b4e2d73f36355bd18ecb3bdddec8660a6d93b4575fc2caf7d6f0ca)(graphql@16.14.2)(typescript@5.9.3))
+        version: 3.90.2(@neondatabase/serverless@1.2.2)(payload@3.90.2(patch_hash=baf451e836b4e2d73f36355bd18ecb3bdddec8660a6d93b4575fc2caf7d6f0ca)(graphql@16.14.2)(typescript@5.9.3))
       '@payloadcms/next':
         specifier: ^3.90.2
         version: 3.90.2(@types/react@19.2.17)(graphql@16.14.2)(monaco-editor@0.55.1)(next@16.4.1(@babel/core@7.29.7)(@types/node@20.19.43)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.93.3))(payload@3.90.2(patch_hash=baf451e836b4e2d73f36355bd18ecb3bdddec8660a6d93b4575fc2caf7d6f0ca)(graphql@16.14.2)(typescript@5.9.3))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
@@ -1077,6 +1080,10 @@ packages:
       monaco-editor: '>= 0.25.0 < 1'
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
+  '@neondatabase/serverless@1.2.2':
+    resolution: {integrity: sha512-Zkq+/V9o34IKntqe8c0JMjxQ+MLF/t695x4IXHMKchHk/rn8rqpC1oZ3qouh1UFMDr/nRlrCtSlcsaxTmeclJg==}
+    engines: {node: '>=19.0.0'}
 
   '@next/env@15.5.19':
     resolution: {integrity: sha512-sWWluFvcv5v3Fxznmf2ZfjyoVQt/64oCnYqS90inQWGzMPK1VjvekPiz3OPHKmFT30EnHrjlbyaHLt3M0vWabw==}
@@ -4894,6 +4901,8 @@ snapshots:
       react: 19.2.4
       react-dom: 19.2.4(react@19.2.4)
 
+  '@neondatabase/serverless@1.2.2': {}
+
   '@next/env@15.5.19': {}
 
   '@next/env@16.4.1': {}
@@ -5000,13 +5009,13 @@ snapshots:
       '@parcel/watcher-win32-x64': 2.6.0
     optional: true
 
-  '@payloadcms/db-postgres@3.90.2(payload@3.90.2(patch_hash=baf451e836b4e2d73f36355bd18ecb3bdddec8660a6d93b4575fc2caf7d6f0ca)(graphql@16.14.2)(typescript@5.9.3))':
+  '@payloadcms/db-postgres@3.90.2(@neondatabase/serverless@1.2.2)(payload@3.90.2(patch_hash=baf451e836b4e2d73f36355bd18ecb3bdddec8660a6d93b4575fc2caf7d6f0ca)(graphql@16.14.2)(typescript@5.9.3))':
     dependencies:
-      '@payloadcms/drizzle': 3.90.2(@types/pg@8.20.0)(payload@3.90.2(patch_hash=baf451e836b4e2d73f36355bd18ecb3bdddec8660a6d93b4575fc2caf7d6f0ca)(graphql@16.14.2)(typescript@5.9.3))(pg@8.20.0)
+      '@payloadcms/drizzle': 3.90.2(@neondatabase/serverless@1.2.2)(@types/pg@8.20.0)(payload@3.90.2(patch_hash=baf451e836b4e2d73f36355bd18ecb3bdddec8660a6d93b4575fc2caf7d6f0ca)(graphql@16.14.2)(typescript@5.9.3))(pg@8.20.0)
       '@types/pg': 8.20.0
       console-table-printer: 2.12.1
       drizzle-kit: 0.31.7
-      drizzle-orm: 0.45.2(@types/pg@8.20.0)(pg@8.20.0)
+      drizzle-orm: 0.45.2(@neondatabase/serverless@1.2.2)(@types/pg@8.20.0)(pg@8.20.0)
       payload: 3.90.2(patch_hash=baf451e836b4e2d73f36355bd18ecb3bdddec8660a6d93b4575fc2caf7d6f0ca)(graphql@16.14.2)(typescript@5.9.3)
       pg: 8.20.0
       prompts: 2.4.2
@@ -5043,11 +5052,11 @@ snapshots:
       - sqlite3
       - supports-color
 
-  '@payloadcms/drizzle@3.90.2(@types/pg@8.20.0)(payload@3.90.2(patch_hash=baf451e836b4e2d73f36355bd18ecb3bdddec8660a6d93b4575fc2caf7d6f0ca)(graphql@16.14.2)(typescript@5.9.3))(pg@8.20.0)':
+  '@payloadcms/drizzle@3.90.2(@neondatabase/serverless@1.2.2)(@types/pg@8.20.0)(payload@3.90.2(patch_hash=baf451e836b4e2d73f36355bd18ecb3bdddec8660a6d93b4575fc2caf7d6f0ca)(graphql@16.14.2)(typescript@5.9.3))(pg@8.20.0)':
     dependencies:
       console-table-printer: 2.12.1
       dequal: 2.0.3
-      drizzle-orm: 0.45.2(@types/pg@8.20.0)(pg@8.20.0)
+      drizzle-orm: 0.45.2(@neondatabase/serverless@1.2.2)(@types/pg@8.20.0)(pg@8.20.0)
       payload: 3.90.2(patch_hash=baf451e836b4e2d73f36355bd18ecb3bdddec8660a6d93b4575fc2caf7d6f0ca)(graphql@16.14.2)(typescript@5.9.3)
       prompts: 2.4.2
       to-snake-case: 1.0.0
@@ -5898,8 +5907,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  drizzle-orm@0.45.2(@types/pg@8.20.0)(pg@8.20.0):
+  drizzle-orm@0.45.2(@neondatabase/serverless@1.2.2)(@types/pg@8.20.0)(pg@8.20.0):
     optionalDependencies:
+      '@neondatabase/serverless': 1.2.2
       '@types/pg': 8.20.0
       pg: 8.20.0
 

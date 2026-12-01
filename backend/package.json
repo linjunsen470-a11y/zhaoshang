@@ -15,7 +15,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:cms": "node --test --test-isolation=none tests/cms.test.mjs",
-    "test:api": "tsx --test --test-isolation=none tests/lead-policy.test.ts tests/commercial.test.ts tests/request-input.test.ts tests/tokens.test.ts tests/tencent-sync.test.ts tests/wechat-phone.test.ts tests/inquiry-filters.test.ts tests/attachment-cleanup.test.ts",
+    "test:api": "tsx --test --test-isolation=none tests/lead-policy.test.ts tests/commercial.test.ts tests/request-input.test.ts tests/tokens.test.ts tests/tencent-sync.test.ts tests/wechat-phone.test.ts tests/inquiry-filters.test.ts tests/attachment-cleanup.test.ts tests/analytics.test.ts",
     "seed:demo": "tsx scripts/seed-demo.ts",
     "cleanup:attachments": "tsx scripts/cleanup-attachments.ts",
     "schema:push": "tsx scripts/push-schema.ts",
@@ -29,6 +29,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.1",
+    "@neondatabase/serverless": "^1.2.2",
     "@payloadcms/db-postgres": "^3.90.2",
     "@payloadcms/next": "^3.90.2",
     "@payloadcms/richtext-lexical": "^3.90.2",
