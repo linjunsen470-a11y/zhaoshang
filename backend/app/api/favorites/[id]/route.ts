@@ -3,6 +3,8 @@ import type { Where } from 'payload'
 import { verifyAuthToken } from '../../_shared/auth'
 import { getPayloadInstance, json } from '../../_shared/payloadApi'
 import { takeRateLimit } from '../../_shared/rateLimit'
+import { recordAnalytics } from '../../../../lib/analytics'
+import { scrubSchoolText } from '../../../../lib/publicSchool'
 
 type Args = { params: Promise<{ id: string }> }
 
@@ -35,7 +37,9 @@ export async function PUT(request: Request, { params }: Args) {
     })
     if (!project.docs.length) return json({ error: '房源已不可用，无法同步收藏' }, 404)
     try {
-      await payload.create({ collection: 'favorites', data: { ownerOpenId: owner, projectId }, overrideAccess: true })
+      const favorite = await payload.create({ collection: 'favorites', data: { ownerOpenId: owner, projectId }, overrideAccess: true })
+      const listing = project.docs[0]
+      recordAnalytics({ type: 'favorite_added', key: favorite.id, projectId, projectTitle: scrubSchoolText(listing.title, listing) })
     } catch (error) {
       // Concurrent identical PUTs are successful once the unique pair exists.
       const duplicate = await payload.find({ collection: 'favorites', where, limit: 1, depth: 0, overrideAccess: true })
@@ -53,11 +57,14 @@ export async function DELETE(request: Request, { params }: Args) {
   if (value.error) return value.error
   try {
     const payload = await getPayloadInstance()
-    await payload.delete({
+    const removed = await payload.delete({
       collection: 'favorites',
       where: { and: [{ ownerOpenId: { equals: value.owner } }, { projectId: { equals: value.projectId } }] },
       overrideAccess: true,
     })
+    for (const doc of removed.docs) {
+      recordAnalytics({ type: 'favorite_removed', key: doc.id, projectId: value.projectId })
+    }
     return json({ success: true })
   } catch (error) {
     console.error('[DELETE /api/favorites] update failed:', error instanceof Error ? error.name : 'UnknownError')

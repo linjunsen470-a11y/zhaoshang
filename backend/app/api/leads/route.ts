@@ -1,5 +1,7 @@
 import { pageNumber } from '../../../lib/commercial'
 import { createHash } from 'node:crypto'
+import { recordAnalytics } from '../../../lib/analytics'
+import { scrubSchoolText } from '../../../lib/publicSchool'
 import { commercialIsPublic, commercialScene } from '../../../lib/commercial'
 import type { Where } from 'payload'
 import {
@@ -128,17 +130,20 @@ export async function POST(request: Request) {
   const attachmentError = await validateAttachmentOwnership(input.attachments, auth.openid)
   if (attachmentError) return attachmentError
 
+  let publicTitle: string | undefined
   if (data.project !== undefined) {
     try {
       const project = await payload.findByID({ collection: 'projects', id: data.project, depth: 1, overrideAccess: true })
       if (!commercialIsPublic(project) || project.status === 'full') return json({ error: '该项目暂不接受咨询' }, 400)
       data.businessScene = commercialScene(project)
+      publicTitle = scrubSchoolText(project.title, project)
     } catch { return json({ error: '咨询项目不存在' }, 400) }
   }
   try {
     const doc = await payload.create({
       collection: 'leads', data: { ...data, submissionKey }, overrideAccess: true,
     })
+    recordAnalytics({ type: 'lead_created', key: doc.id, projectId: data.project, projectTitle: publicTitle, leadType: doc.leadType })
     return json(await mapLead(doc), 201)
   } catch (error) {
     // A concurrent retry may have committed under the unique key.

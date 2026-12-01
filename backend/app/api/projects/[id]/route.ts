@@ -1,5 +1,6 @@
 import { getPayloadInstance, isPublicProject, json, mapProject, sanitizeProjectInput } from '../../_shared/payloadApi'
 import { getAuthenticatedStaff } from '../../_shared/auth'
+import { recordAnalytics } from '../../../../lib/analytics'
 import { readJsonObject, jsonInputError, sameOrigin } from '../../_shared/requestInput'
 import { isAdminUser } from '../../../../collections/shared/access'
 
@@ -17,7 +18,9 @@ export async function GET(_request: Request, { params }: Args) {
     if (!staff && !isPublicProject(doc as Record<string, unknown>)) {
       return json({ error: '项目不存在' }, 404)
     }
-    return json(mapProject(doc, !!staff))
+    const project = mapProject(doc, !!staff)
+    if (!staff) recordAnalytics({ type: 'project_detail_requested', projectId: doc.id, projectTitle: project.title })
+    return json(project)
   } catch {
     return json({ error: '项目不存在' }, 404)
   }
