@@ -59,6 +59,11 @@ export const Projects: CollectionConfig = {
     delete: ({ req: { user } }) => isAdminUser(user),
   },
   hooks: {
+    beforeValidate: [({ data }) => {
+      if (data?.city === '其他') data.district = '其他'
+      else if (data?.city) data.outsideRegion = null
+      return data
+    }],
     beforeDelete: [async ({ id, req }) => {
       const children = await req.payload.count({ collection: 'projects', where: { parentProject: { equals: id } }, overrideAccess: true, req })
       if (children.totalDocs) throw new Error('存在所属铺位，不能直接删除项目')
@@ -69,7 +74,7 @@ export const Projects: CollectionConfig = {
         data.listingKind = data.listingKind || originalDoc?.listingKind || 'unit'
         if (data.listingKind === 'unit' && !data.parentProject && operation === 'create' && req.query?.parentProject) {
           const parent = await req.payload.findByID({ collection: 'projects', id: String(req.query.parentProject), depth: 0, req })
-          Object.assign(data, { parentProject: parent.id, businessScene: parent.businessScene, city: parent.city, district: parent.district })
+          Object.assign(data, { parentProject: parent.id, businessScene: parent.businessScene, city: parent.city, district: parent.district, outsideRegion: parent.outsideRegion })
         }
         const merged = { ...(originalDoc || {}), ...(data || {}) } as Record<string, unknown>
         const problem = validateCommercial(merged)
@@ -80,11 +85,11 @@ export const Projects: CollectionConfig = {
           if (String(parentId) === String(originalDoc?.id)) throw new Error('不能关联自身')
           const parent = await req.payload.findByID({ collection: 'projects', id: parentId, depth: 0, overrideAccess: true, req })
           if (parent.listingKind !== 'project') throw new Error('所属项目必须是整项目招商')
-          if (commercialScene(parent) !== commercialScene(merged) || parent.city !== merged.city || parent.district !== merged.district) {
+          if (commercialScene(parent) !== commercialScene(merged) || parent.city !== merged.city || parent.district !== merged.district || (parent.city === '其他' && (parent.outsideRegion || '') !== (merged.outsideRegion || ''))) {
             throw new Error('关联铺位必须与所属项目的场景、城市和区域一致')
           }
         }
-        if (originalDoc?.id && ['listingKind', 'businessScene', 'city', 'district'].some(key => merged[key] !== originalDoc[key])) {
+        if (originalDoc?.id && ['listingKind', 'businessScene', 'city', 'district', 'outsideRegion'].some(key => merged[key] !== originalDoc[key])) {
           const children = await req.payload.count({ collection: 'projects', where: { parentProject: { equals: originalDoc.id } }, overrideAccess: true, req })
           if (children.totalDocs) throw new Error('存在所属铺位，请先处理关联，再修改项目类型、场景或地区')
         }
@@ -169,7 +174,8 @@ export const Projects: CollectionConfig = {
           type: 'row',
           fields: [
             { name: 'city', type: 'select', label: '城市', defaultValue: '广州', options: CITY_OPTIONS },
-            { name: 'district', type: 'select', required: true, label: '区域/区县', options: DISTRICT_OPTIONS },
+            { name: 'district', type: 'select', required: true, label: '区域/区县', options: DISTRICT_OPTIONS, admin: { condition: data => data?.city !== '其他' } },
+            { name: 'outsideRegion', type: 'text', label: '省外公开地区', admin: { condition: data => data?.city === '其他', placeholder: '例如：福建泉州，只填写省市或区县' } },
             {
               name: 'projectType',
               type: 'select',

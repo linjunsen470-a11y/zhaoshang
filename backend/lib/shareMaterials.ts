@@ -11,6 +11,7 @@ export type ShareableProject = {
   schoolName?: string | null
   schoolAlias?: string | null
   city?: string | null
+  outsideRegion?: string | null
   district?: string | null
   areaText?: string | null
   feeText?: string | null
@@ -28,7 +29,7 @@ export function miniProgramDetailPath(projectId: string | number) {
 export function buildShareMaterial(project: ShareableProject) {
   const id = String(project.id)
   const campus = project.businessScene === 'campus' || Boolean((project.schoolName || project.schoolAlias || '').trim())
-  const placeLabel = campus ? publicCampusLabel(project.city, project.district) : (project.venueName || '').trim()
+  const placeLabel = campus ? publicCampusLabel(project.city, project.district, project.outsideRegion) : (project.venueName || '').trim()
   const title = scrubSchoolText((project.title || '开店找铺').trim(), project)
   const district = (project.district || '').trim()
   const area = scrubSchoolText((project.areaText || '').trim(), project)

@@ -22,6 +22,6 @@ set +x
 revision=$1
 . /opt/zhaoshang-test/ccr-pull.env
 printf '%s\n' "$REGISTRY_PASSWORD" | bash "/opt/zhaoshang-test/releases/$revision/deploy.sh" \
-  /opt/zhaoshang-test "$revision" ccr.ccs.tencentyun.com/jinyi_zhaoshang/wechat_app https://api.cqwushi.com "$REGISTRY_USER"
+  /opt/zhaoshang-test "$revision" ccr.ccs.tencentyun.com/jinyi_zhaoshang/wechat_app https://api.jinyifangchan.com "$REGISTRY_USER"
 unset REGISTRY_PASSWORD
 REMOTE
