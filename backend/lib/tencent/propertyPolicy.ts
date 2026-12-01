@@ -1,4 +1,4 @@
-export const SOURCE_FIELDS = ['title', 'listingKind', 'businessScene', 'opportunityType', 'city', 'district', 'schoolName', 'schoolAlias', 'venueName', 'projectType', 'unitLocation', 'addressText', 'areaText', 'areaMin', 'areaMax', 'monthlyRentMin', 'monthlyRentMax', 'feeText', 'suitableBusiness', 'status', 'customerInfo', 'operatingRequirements', 'cooperationMode', 'coverImage', 'images', 'sourceRemark', 'sourcePropertyType', 'sourceBusinessText']
+export const SOURCE_FIELDS = ['title', 'listingKind', 'businessScene', 'opportunityType', 'city', 'district', 'outsideRegion', 'schoolName', 'schoolAlias', 'venueName', 'projectType', 'unitLocation', 'addressText', 'areaText', 'areaMin', 'areaMax', 'monthlyRentMin', 'monthlyRentMax', 'feeText', 'suitableBusiness', 'status', 'customerInfo', 'operatingRequirements', 'cooperationMode', 'coverImage', 'images', 'sourceRemark', 'sourcePropertyType', 'sourceBusinessText']
 export const META_FIELDS = ['seedKey', 'tencentSync']
 export function isTencentSource(doc: Record<string, unknown> | undefined) {
   return typeof doc?.seedKey === 'string' && doc.seedKey.startsWith('tencent:')

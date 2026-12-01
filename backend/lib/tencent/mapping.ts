@@ -30,11 +30,15 @@ export function mapProperty(record: SheetRecord) {
     if (n !== undefined && (!Number.isFinite(n) || n < 0)) throw new Error(`${field}：必须是非负数字`)
     return n
   }
-  const city = value('城市').replace(/市$/, '')
+  const sourceCity = value('城市')
+  if (!sourceCity) throw new Error('缺少城市')
+  const name = sourceCity.replace(/^广东省?/, '').replace(/市$/, '')
+  const city = Object.hasOwn(options.regionsByCity, name) ? name : '其他'
+  if (city === '其他' && sourceCity.startsWith('广东')) throw new Error('请填写有效的广东城市')
   const regions = (options.regionsByCity as Record<string, string[]>)[city]
-  if (!regions) throw new Error('城市：不在广东省地区字典中')
   const rawDistrict = value('行政区')
-  const district = regions.find(name => name === rawDistrict || [name + '区', name + '镇', name + '街道'].includes(rawDistrict) || name.replace(/(?:市|县)$/, '') === rawDistrict)
+  const outsideRegion = city === '其他' ? [sourceCity === '其他' ? '' : sourceCity.replace(/市$/, ''), rawDistrict === '其他' ? '' : rawDistrict].filter(Boolean).join('') : ''
+  const district = city === '其他' ? '其他' : regions.find(name => name === rawDistrict || [name + '区', name + '镇', name + '街道'].includes(rawDistrict) || name.replace(/(?:市|县)$/, '') === rawDistrict)
   if (!district) throw new Error(`行政区：${rawDistrict} 不属于 ${city} 或尚未配置`)
 
   const venue = value('场所名称')
@@ -68,7 +72,7 @@ export function mapProperty(record: SheetRecord) {
   const population = number('学生人数')
   const data = {
     title: `${isDemo ? '【演示】' : ''}${[venue, location].filter(Boolean).join(' · ')}`, listingKind: 'unit', businessScene,
-    opportunityType: 'leasing', city, district, schoolName, schoolAlias: '', venueName: venue,
+    opportunityType: 'leasing', city, district, outsideRegion: outsideRegion || null, schoolName, schoolAlias: '', venueName: venue,
     projectType: businessScene === 'campus' ? projectType : '其他', unitLocation: location, addressText: [venue, location].filter(Boolean).join(' '),
     areaText: area ? `${area}㎡` : '', areaMin: area || null, areaMax: area || null,
     monthlyRentMin: monthlyRent === undefined ? null : Math.round(monthlyRent * 100) / 100,

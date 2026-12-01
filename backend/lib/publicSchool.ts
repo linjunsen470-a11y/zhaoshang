@@ -10,8 +10,8 @@ function text(value: unknown) {
   return typeof value === 'string' ? value.trim() : ''
 }
 
-export function publicCampusLabel(city: unknown, district: unknown) {
-  const place = `${text(city)}${text(district)}`
+export function publicCampusLabel(city: unknown, district: unknown, outsideRegion?: unknown) {
+  const place = city === '其他' ? text(outsideRegion) || '省外' : `${text(city)}${text(district)}`
   return place ? `${place}某学校` : '某学校'
 }
 
@@ -23,7 +23,7 @@ export function schoolNames(source: SchoolSource) {
 }
 
 export function scrubSchoolText(value: string, source: SchoolSource) {
-  const label = publicCampusLabel(source.city, source.district)
+  const label = publicCampusLabel(source.city, source.district, source.outsideRegion)
   return schoolNames(source).reduce((current, name) => current.split(name).join(label), value)
 }
 

@@ -195,11 +195,12 @@ export function mapProject(doc: Doc, isStaff = false) {
       return { id: String(parent.id), title: isStaff ? title : scrubSchoolText(title, parent), status: stringValue(parent.status) }
     })(),
     placeLabel: commercialScene(doc) === 'campus'
-      ? publicCampusLabel(doc.city, doc.district)
+      ? publicCampusLabel(doc.city, doc.district, doc.outsideRegion)
       : stringValue(doc.venueName) || stringValue(doc.district),
     title: stringValue(doc.title),
-    city: stringValue(doc.city),
-    district: stringValue(doc.district),
+    city: !isStaff && doc.city === '其他' ? stringValue(doc.outsideRegion) || '省外' : stringValue(doc.city),
+    district: !isStaff && doc.city === '其他' ? '' : stringValue(doc.district),
+    ...(doc.city === '其他' ? { outsideRegion: stringValue(doc.outsideRegion), regionGroup: '其他' } : {}),
     addressText: stringValue(doc.addressText),
     schoolName: stringValue(doc.schoolName),
     schoolAlias: stringValue(doc.schoolAlias),
@@ -273,6 +274,7 @@ export function sanitizeProjectInput(input: Record<string, unknown>) {
     opportunityType: input.opportunityType || 'leasing',
     title: input.title,
     city: input.city,
+    outsideRegion: input.outsideRegion,
     district: input.district,
     addressText: input.addressText,
     schoolName: input.schoolName,

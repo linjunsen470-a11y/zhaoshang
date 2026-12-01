@@ -5,7 +5,8 @@ export function matchesPublicKeyword(doc: Record<string, unknown>, keyword: stri
   const campus = doc.businessScene === 'campus'
   const visible = [doc.title, doc.addressText, campus ? '' : doc.venueName]
     .map(value => scrubSchoolText(String(value || ''), doc))
-  visible.push(String(doc.district || ''), ...(campus ? [publicCampusLabel(doc.city, doc.district)] : []))
+  if (doc.city === '其他') visible.push(String(doc.outsideRegion || '省外'))
+  visible.push(String(doc.district || ''), ...(campus ? [publicCampusLabel(doc.city, doc.district, doc.outsideRegion)] : []))
   if (Array.isArray(doc.suitableBusiness)) visible.push(...doc.suitableBusiness)
   const query = keyword.toLowerCase()
   return visible.some(value => value.toLowerCase().includes(query))
@@ -20,7 +21,7 @@ export async function publicProjectSearchPage(payload: Payload, conditions: Wher
     const rows = await payload.find({
       collection: 'projects', where: { and: conditions }, page: batch, limit: 200, sort,
       select: { title: true, addressText: true, venueName: true, businessScene: true,
-        schoolName: true, schoolAlias: true, city: true, district: true, suitableBusiness: true },
+        schoolName: true, schoolAlias: true, city: true, district: true, outsideRegion: true, suitableBusiness: true },
       depth: 0, overrideAccess: true,
     })
     for (const row of rows.docs) {
